@@ -107,10 +107,15 @@ axiom-account <account> # Select/Switch to the specified account
 
 # axiom-scp
 **Copy files to and from hosts** 
-> Copy a remote file from all instances in myfleet to local folder. `'$name'` must be wrapped single quotes. `'$name'` is a required literal string and gets interpolated from the instance name. <br>
+> Copy a remote file from all instances in myfleet to local file. `'$name'` must be wrapped single quotes. `'$name'` is a required literal string and gets interpolated from the instance name. <br>
 
 ```
 axiom-scp 'myfleet*':/home/op/myfile.txt '~/local/folder/$name.txt'
+```
+> Copy a remote folder from all instances in myfleet to local folder. `'$name'` must be wrapped single quotes. `'$name'` is a required literal string and gets interpolated from the instance name. <br>
+
+```
+axiom-scp 'myfleet*':/home/op/myfile/ '~/local/folder/$name'
 ```
 
 > Copy a remote file from one instance 'myfleet05' to a local file <br>
