@@ -18,8 +18,8 @@ axiom-build
 > Custom Images:
 > - [Classic](https://github.com/pry0cc/axiom/blob/master/images/provisioners/classic.json) provisioner comes with most module and it the first iteration of axiom provisioners.
 > - [Light](https://github.com/pry0cc/axiom/blob/master/images/provisioners/light.json) provisioner comes with zsh and a few other minor adjustments over the barebones provisioner. 
-> If you want to bring-your-own Packer JSON provisioner, select custom. *Make sure your packer json is placed in ~/.axiom/images/provisioners*
 ---
+* If you want to bring-your-own Packer JSON provisioner, select custom. Make sure your packer json is placed in ~/.axiom/images/provisioners
 # axiom-init
 **Initialize a single instance** :seedling:
 
