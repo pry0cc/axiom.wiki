@@ -1,7 +1,6 @@
-# Cheatsheet
+# Filesystem Utilities 
 
-A little cheatsheet to help you on your way!
-
+Filesystem utilities to help you interact with interact with the instances!
 
 ---
 # axiom-build 
