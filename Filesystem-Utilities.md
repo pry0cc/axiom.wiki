@@ -1,6 +1,6 @@
 # Filesystem Utilities 
 
-Filesystem utilities to help you interact with interact with the instances!
+Filesystem utilities to help you interact with axiom instances!
 
 ---
 # axiom-build 
