@@ -29,7 +29,7 @@ Adding the  special `_wordlist_` variable in the module allows axiom-scan to cha
 ```
 Example: `axiom-scan myrootdomains.txt -m puredns -w /home/op/lists/SecLists/Discovery/DNS/bitquark-subdomains-top100000.txt -o myresults`
 
-Both modules above are examples of vertical scaling. We take the targetlist e.g. `myrootdomains.txt`, split and upload parts of the target list to every instance and brute force the targets with the entire wordlist.
+Both modules above are examples of vertical scaling. We take the target list e.g. `myrootdomains.txt`, split and upload parts of the target list to every instance and brute force the targets with the entire wordlist.
 
 
 ## Horizontal Scaling - Many to One
