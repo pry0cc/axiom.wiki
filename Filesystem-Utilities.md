@@ -30,8 +30,8 @@ axiom-init <name> --deploy=<profile> --restore=<box> # Init & deploy & restore
 > the `--deploy` option allows you to deploy a profile (stored in `~/.axiom/profiles/`). `--restore` will restore a profile. These options can be used together.
 
 ---
-# axiom-ssh
-**Connect to an instance** - axiom-connect**
+# axiom-ssh 
+**Connect to an instance** - axiom-connect** :link:
 
 ```bash
 axiom-connect #automatically connects to list initialized instance
@@ -45,7 +45,7 @@ axiom-ssh <name> --cache # Don't generate ssh config, just connect with cache
 axiom-ssh --just-generate # Generate an SSH config at ~/.axiom/.sshconfig
 ```
 ---
-# axiom-backup
+# axiom-backup 
 **Backup an initialized instance to the cloud** :luggage:
 
 ```bash
@@ -56,7 +56,7 @@ axiom-backup
 
 ---
 # axiom-sync
-**Backup the home directory of an initialized instance to the local filesystem**
+**Backup the home directory of an initialized instance to the local filesystem** :arrows_counterclockwise:
 
 ```bash
 axiom-sync instance01
@@ -65,7 +65,20 @@ axiom-sync instance01
 > This allows you to download a copy of everything in an axiom instance to the local filesystem
 
 ---
+# axiom-rm
+**Remove one or more axiom instances** :x:
 
+```bash
+axiom-rm <name> # Delete box by specifying the name
+axiom-rm <name> -f # Forcibly delete box by specifying the
+axiom-rm <name>\* # Delete all instances that start with <name>. You must escape the asterisk.  
+axiom-rm <name>\* -f # Forcibly delete all instances that start with <name>. You must escape the asterisk.  
+axiom-rm '\*' # Delete all instances on the account. Must be wrapped in single quote and escape the asterisk. 
+axiom-rm '\*' -f # Forcibly delete all instances on the account. Must be wrapped in single quote and escape the asterisk. 
+
+
+```
+---
 # axiom-boxes
 **List all box backups** :brain:
 
