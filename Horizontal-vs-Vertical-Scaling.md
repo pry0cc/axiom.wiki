@@ -1,9 +1,9 @@
-# Horizontal vs Vertical Scaling
-While most modules are designed to scan a lot of targets (vertical scaling), any module can be rewritten to scan one target with the combined power of the entire fleet (horizontal scaling).
+# Horizontal vs Vertical Scaling with Axiom-scan
+While most modules are designed to scan a lot of targets (vertical scaling), any Simple Module can be rewritten to scan one target with the combined power of the entire fleet (horizontal scaling).
 
 With axiom-scan modules, most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target list to every instance, but if we wanted to do something like brute force one target with 5 axiom instances, we can do that by splitting a wordlist instead.
 
-By rearranging the special `input` variable in the module to point to a wordlist instead of a target list, axiom-scan will split the word list and run it against the target you hardcoded in the module or specified inline.
+By rearranging the special `input` file in the module to point to a wordlist instead of a target list, axiom-scan will split the word list and run it against the target you hardcoded in the module or specified inline.
 
 ## Vertical Scaling - Many to Many
 
@@ -42,7 +42,7 @@ If we wanted to horizontally scale e.g targeting one host with the combined powe
 ```
 Example: `axiom-scan bitquark-subdomains-top100000.tx -m puredns -o my-horizontal-results`
 
-In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special variable `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our second positional argument to split and upload. <br>
+In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our second positional argument to split and upload. <br>
 
 Alternative you could have a module without the hardcoded target and instead specify the target in the command like.
 ```
