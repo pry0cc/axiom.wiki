@@ -31,7 +31,7 @@ axiom-init <name> --deploy=<profile> --restore=<box> # Init & deploy & restore
 
 ---
 # axiom-ssh 
-**Connect to an instance** - axiom-connect** :link:
+**Connect to an instance - axiom-connect** :link:
 
 ```bash
 axiom-connect #automatically connects to list initialized instance
@@ -108,7 +108,7 @@ axiom-region select ams2
 ---
 
 # axiom-account
-**Manage user accounts** 
+**Manage user accounts** :name_badge:
 
 ```bash
 axiom-account-setup # Setup a new account
@@ -118,7 +118,7 @@ axiom-account <account> # Select/Switch to the specified account
 ---
 
 # axiom-scp
-**Copy files to and from hosts** 
+**Copy files to and from hosts** :arrow_heading_up:
 > Copy a remote file from all instances in myfleet to local file. `'$name'` must be wrapped single quotes. `'$name'` is a required literal string and gets interpolated from the instance name. <br>
 
 ```
@@ -170,7 +170,7 @@ docker ps
 ```
 ---
 # axiom-vpn
-**Connect to an OpenVPN Server Deployed by Axiom** 
+**Connect to an OpenVPN Server Deployed by Axiom** :signal_strength:
 
 ```bash
 axiom-vpn <instance>
@@ -180,7 +180,7 @@ axiom-vpn <instance>
 
 
 # axiom-proxy
-**Proxy through a set of hosts (or one)**
+**Proxy through a set of hosts (or one)** :twisted_rightwards_arrows:
 ```bash
 axiom-proxy '<fleet>*'
 axiom-proxy '<instance>'
