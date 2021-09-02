@@ -7,6 +7,8 @@ You should have a valid build in your account now, if, in doubt, you can run [`a
 
 You can also manually edit your account details such as API key, image id, CPU, RAM etc, in the profile.json you just created `cat ~/.axiom/accounts/personal.json`. 
 
+If you have a valid build in your account, skip to [`axiom-init`](https://github.com/pry0cc/axiom/wiki/A-Quickstart-Guide#axiom-init).
+
 
 
 
