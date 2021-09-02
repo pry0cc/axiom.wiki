@@ -2,13 +2,28 @@
 
 Filesystem utilities to help you interact with axiom instances!
 
+# axiom-configure 
+**Install axiom** <br>
+```
+axiom-configure
+```
+You can provide your config inline or after running `axiom-configure`. <br>
+
+`
+axiom-configure --config { "do_key": "[redacted]", "region": "nyc1", "provider": "do", "default_size": "s-1vcpu-1gb", "appliance_name": "", "appliance_key": "", "appliance_url": "", "email": "", "op": "[redacted]", "imageid": "axiom-default-myimageid", "provisioner": "default", "sshkey": "id_rsa" }
+`
+<br>
+>  To get your account.json config file in this format run: `cat ~/.axiom/accounts/do.json | tr '\n' ' ' | tr -s ' '`
+
 ---
 # axiom-build 
 **Pick a Packer provisioner** :hatching_chick:
 > You must run axiom-configure before anything else. This creates your axiom.json file which is required by other commands.
 ```
-axiom-build
+axiom-build default
 ```
+You can provide your provisioner inline or after running `axiom-build`.
+
 > We currently offer [three](https://github.com/pry0cc/axiom/tree/master/images/provisioners) different base provisioner files, and 2 custom provisioner file to build images. 
 > - [Default](https://github.com/pry0cc/axiom/blob/master/images/provisioners/default.json) is our latest iteration of axiom provisioners. It comes with all tools installed and has been optimized for readability. Recommended for axiom-feet.
 > - [ReconFTW](https://github.com/pry0cc/axiom/blob/master/images/provisioners/reconftw.json) provisioner includes all tools in ReconFTW and works with all modules. Recommended for reconftw_axiom.sh. 
