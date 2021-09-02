@@ -155,5 +155,5 @@ axiom-rm jerry -f
 
 The -f flag will not prompt on deletion, I generally use this, but if you want to be ultra sure omit the `-f` flag.
 
-# Summary
+# More Info
 In Summary, a few useful commands to get you up and running, to use basic instances, and interact with them. Please refer to [Filesystem Utilities](https://github.com/pry0cc/axiom/wiki/Filesystem-Utilities) for more details.
