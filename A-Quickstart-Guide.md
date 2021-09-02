@@ -8,9 +8,9 @@ You should have a valid build in your account now, if, in doubt, you can run `ax
 ### Pick a Packer provisioner - `axiom-build`
 We currently offer [three](https://github.com/pry0cc/axiom/tree/master/images/provisioners) different base images you can provision. Our [Default](https://github.com/pry0cc/axiom/blob/master/images/provisioners/full.json) provisioner comes with tools to run most [modules](https://github.com/pry0cc/axiom/tree/master/modules). The [ReconFTW](https://github.com/pry0cc/axiom/blob/master/images/provisioners/reconftw.json) provisioner comes with all tools installed and the [Barebones](https://github.com/pry0cc/axiom/blob/master/images/provisioners/barebones.json) provisioner comes with no tools installed. If you want to bring-you-own Packer JSON provisioner, select custom.
 ```
-axiom-build
+axiom-build default
 ```
-
+You can provide your provisioner inline or after running `axiom-build`.
 ### Initialize a new instance - `axiom-init`
 Before you can interact with axiom, you first have to initialize a new instance. 
 
