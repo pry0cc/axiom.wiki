@@ -1,9 +1,9 @@
 So, you have axiom installed, you're feeling pretty good about yourself, you're 10 minutes away from feeling the power of axiom!
 
 ### Ensure your build has occurred successfully
-If you've followed the installation steps with success, you should have run the `axiom-configure` script at some point. During this configuration, `packer` will be run and a machine snapshot will be created. You should notice "Shutting down gracefully... Creating snapshot....".
+If you've followed the installation steps with success, you should have run the [`axiom-configure`](https://github.com/pry0cc/axiom/wiki/Filesystem-Utilities#axiom-configure) script at some point. During this configuration, `packer` will be run and a machine snapshot will be created. You should notice "Shutting down gracefully... Creating snapshot....".
 
-You should have a valid build in your account now, if, in doubt, you can run `axiom-build` and create a new base snapshot just in case!
+You should have a valid build in your account now, if, in doubt, you can run [`axiom-build`](https://github.com/pry0cc/axiom/wiki/Filesystem-Utilities#axiom-build) and create a new base snapshot just in case!
 
 ### Pick a Packer provisioner - `axiom-build`
 We currently offer [three](https://github.com/pry0cc/axiom/tree/master/images/provisioners) different base images you can provision. Our [Default](https://github.com/pry0cc/axiom/blob/master/images/provisioners/full.json) provisioner comes with tools to run most [modules](https://github.com/pry0cc/axiom/tree/master/modules). The [ReconFTW](https://github.com/pry0cc/axiom/blob/master/images/provisioners/reconftw.json) provisioner comes with all tools installed and the [Barebones](https://github.com/pry0cc/axiom/blob/master/images/provisioners/barebones.json) provisioner comes with no tools installed. If you want to bring-you-own Packer JSON provisioner, select custom.
