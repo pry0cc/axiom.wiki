@@ -53,4 +53,4 @@ Alternative you could have a module without the hardcoded target and instead spe
 ```
 Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns tesla.com -o myoutput.txt`
 
-The last two modules are examples of horizontal scaling. We take a wordlist, e.g. `bitquark-subdomains-top100000.txt`, split it and upload parts of the wordlist to every instance. All instances brute-force a singular target .e.g. `testla.com`.
+The last two modules are examples of horizontal scaling. We take a wordlist, e.g. `bitquark-subdomains-top100000.txt`, split it and upload parts of the wordlist to every instance. All instances brute-force a singular target .e.g. `tesla.com`.
