@@ -46,6 +46,16 @@ You can provide your provisioner inline or after running `axiom-build`.
 * If you want to bring-your-own Packer JSON provisioner, select custom. Make sure your packer json is placed in ~/.axiom/images/provisioners
 ---
 
+# axiom-images
+**Manage images/snapshots with axiom-images** :cd:
+
+```bash
+axiom-images ls # List available images
+axiom-images use <image name> # Replace image used for axiom-init/axiom-fleet with user provided image name 
+axiom-images rm <image name> # Delete image by name
+```
+---
+
 # axiom-init
 **Initialize a single instance** :seedling:
 
