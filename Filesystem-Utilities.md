@@ -34,6 +34,17 @@ You can provide your provisioner inline or after running `axiom-build`.
 > - [Light](https://github.com/pry0cc/axiom/blob/master/images/provisioners/light.json) provisioner comes with zsh and a few other minor adjustments over the barebones provisioner. 
 ---
 * If you want to bring-your-own Packer JSON provisioner, select custom. Make sure your packer json is placed in ~/.axiom/images/provisioners
+
+# axiom-images
+**Manage images/snapshots with axiom-images** :cd:
+
+```bash
+axiom-images ls # List available images
+axiom-images use <image name> # Replace image used for axiom-init/axiom-fleet with user provided image name 
+axiom-images rm <image name> # Delete image by name
+```
+---
+
 # axiom-init
 **Initialize a single instance** :seedling:
 
