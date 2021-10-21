@@ -91,6 +91,17 @@ axiom-sync instance01
 > This allows you to download a copy of everything in an axiom instance to the local filesystem
 
 ---
+# axiom-power
+**Power on, off and reboot instances and fleets with axiom-power.** :electric_plug:	
+
+```bash
+axiom-power on 'rez\*' # Power on all instances in fleet named rez
+axiom-power off 'rez\*' # Power off rez fleet
+axiom-power reboot 'rez\*' # Reboot rez fleet
+
+```
+
+---
 # axiom-rm
 **Remove one or more axiom instances** :x:
 
