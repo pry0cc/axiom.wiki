@@ -1,5 +1,5 @@
 ## Easy Install 
-Run this command, as your standard user, not as root.
+As a standard user with root privileges, run this command on any [supported](https://github.com/pry0cc/axiom#operating-systems-supported]) OS. The script will prompt for sudo when root when required.
 ```
 bash <(curl -s https://raw.githubusercontent.com/pry0cc/axiom/master/interact/axiom-configure)
 ```
