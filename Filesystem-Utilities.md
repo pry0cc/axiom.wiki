@@ -57,7 +57,7 @@ axiom-init <name> --deploy=<profile> --restore=<box> # Init & deploy & restore
 
 ---
 # axiom-ssh 
-**Connect to an instance - axiom-connect** :link:
+**Connect to an instance - axiom-ssh or axiom-connect** :link:
 
 ```bash
 axiom-connect #automatically connects to list initialized instance
@@ -68,15 +68,16 @@ axiom-ssh <name> -m -t=<tmux session> # Connect with mosh and attach to tmux ses
 axiom-ssh <name> -m -t=main-15
 axiom-ssh <name> -L 8080:127.0.0.1:8080 -D 4040 # All additional SSH args are passed to SSH
 axiom-ssh <name> --cache # Don't generate ssh config, just connect with cache
-axiom-ssh --just-generate # Generate an SSH config at ~/.axiom/.sshconfig
+axiom-ssh --just-generate # Will populate the SSH config at ~/.axiom/.sshconfig with public IPs instances on the account
+axiom-ssh --just-generate private # Will populate the SSH config at ~/.axiom/.sshconfig with private IPs instances on the account
+axiom-ssh --just-generate cahce # Will permanently avoid regenerating the SSH configs. To revert run: axiom-ssh --just-generate public or just axiom-ssh --just-generate
 ```
+
 ---
 # axiom-backup 
 **Backup an initialized instance to the cloud** :luggage:
-
-```bash
 axiom-backup 
-```
+```bash
 
 > After running axiom-init you can set up config files, unique wordlists, private tools etc, take a snapshot of that image and use it to deploy future axiom instances/fleets. 
 
