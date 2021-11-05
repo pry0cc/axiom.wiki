@@ -48,12 +48,12 @@ You can provide your provisioner inline or after running `axiom-build`.
 
 # axiom-images
 **Manage images/snapshots with axiom-images** :cd:
-
 #
 <details>
   <summary>axiom-images usage</summary>
   
-  ``` Examples: axiom-images ls && axiom-images rm axiom-barebones-1634682130 && axiom-images use axiom-default-1634682131
+  ``` 
+Examples: axiom-images ls && axiom-images rm axiom-barebones-1634682130 && axiom-images use axiom-default-1634682131
  Usage:
  ls                                      List snapshots created
  get                       Display info about the current image
@@ -62,7 +62,6 @@ You can provide your provisioner inline or after running `axiom-build`.
  help | --help | -h                        Print this help menu
   ```
 </details>
-
 
 ```bash
 axiom-images ls # List available images
@@ -77,7 +76,8 @@ axiom-images rm <image name> # Delete image by name
 <details>
   <summary>axiom-init usage</summary>
   
-  ``` Description:
+  ``` 
+Description:
   Initialize one axiom instance with differnet options, such as image, region, size and axiom deployment profile
 Examples:
   axiom-init # provision instance with random name
@@ -142,34 +142,38 @@ Now you have spun up an instance, you can run `axiom-ls` and get a list of all r
 <details>
   <summary>axiom-ssh usage</summary>
   
-  ```Description:
-  Initialize one axiom instance with differnet options, such as image, region, size and axiom deployment profile
+  ```
+Description:
+  axiom-ssh dynamically generates axiom's SSH config based on your cloud inventory.
+  axiom-ssh allows you to connect to your axiom instances over their public or private network interface.
+  axiom-ssh can drop you right into a freshly created tmux session on the remote instance, and can be used to
+  attach to a preexisting tmux session.
+  All additional SSH args are passed to SSH.
 Examples:
-  axiom-init # provision instance with random name
-  axiom-init --deploy desktop # provision instance with random name, then deploy axiom profile 'desktop'
-  axiom-init testy01 # provision instance named testy01
-  axiom-init stok01 --region nyc3 --image axiom-barebones-1635920849 --size s-1vcpu-2gb --deploy desktop --shell
+  axiom-ssh testy01 # SSH into instance testy01
+  axiom-ssh testy01 --tmux mysession1 # SSH into instance testy01 and spawn or attach to session named mysession1
+  axiom-ssh --just-generate # Always populate axiom's ssh config (located in ~/.axiom/.sshconfig) with public Ip details
+  axiom-ssh --just-generate private # Always populate axiom's ssh config (located in ~/.axiom/.sshconfig) with private Ip details
+  axiom-ssh --just-generate cache # Never regenerate axiom's ssh config
+  axiom-ssh testy01 -L 8080:127.0.0.1:8080 -D 4040  # Port-forward 8080 to local port 8080 and dynamically port foward port 4040 to testy01
 Usage:
-  <name> string (optional)
-    Name of the instance, supplied as a positional first argument
-  --image <image name>
-    Manually set the image to use (default is imageid in ~/.axiom/axiom.json)
-  --region <region>
-    User specified region to use (default is region in ~/.axiom/axiom.json)
-  --deploy <profile>
-    Deploy a profile after initialization (e.g desktop, openvpn, bbrf, wireguard)
-  --shell (optional)
-    Connect to instance after initialization
-  --size <vm size>
-    VM size to use  (default is size in ~/.axiom/account/account.json)
-  --no-select (optional)
-    Dont select instance after initialization (default is to select instance)
-  --domain <example.com>
-    Manually specify the domain to use (default is specified by cloud provider)
-  --restore <backup>
-    Initialize with a previous backup
-  --help
+  <instance name> required string
+    Instance name supplied as a positional first argument
+  --mosh/-m <instance name> (optional)
+    Connect with mosh
+  --just_generate <public, private, cache> (optional)
+    Specify when to generate the SSH config file and what IPs to use. Options are public, private, cache ( default is public )
+  --tmux <tmux session name to create>
+    Connect to your instance and start new tmux session. If you dont include a session name one will be chosen automatically for you
+  --tmux-attach/-t <tmux session> (optional)
+    Connect to your instance and attach to tmux session by name
+  --cache (optional)
+    Temporarily do not generate SSH config and instead connect with cached SSH config
+  --help (optional)
     Display this help menu
+  <additional args>
+    All additional SSH args are passed to SSH. If you want additional arguments supplied to your command, simply append them to the command
+    example: axiom-ssh <name> -L 8080:127.0.0.1:8080 -D 4040
   ```
 </details>
 
