@@ -395,7 +395,7 @@ Usage:
 ```bash
 axiom-fleet -i 13 # Initialize a fleet, name it randomly
 axiom-fleet testy -i 8 # Initialize a fleet named 'testy', instances will be named, testy01, test02 etc
-axiom-fleet testy -i 10 --regions=NYC1,LON1,TOR1 # Initialize a fleet using round-robin region distribution  
+axiom-fleet testy -i 10 --regions nyc1,lon1,ams3,fra1 # Initialize a fleet using round-robin region distribution  
 ```
 
 ---
