@@ -1,5 +1,5 @@
 # Horizontal vs Vertical Scaling with Axiom-scan
-While most modules are designed to scan a lot of targets (vertical scaling), with some creatively, most modules can be written for tools to scan one target with the combined power of the entire fleet (horizontal scaling).
+While most modules are designed to scan a lot of targets (vertical scaling), with some creatively, most tools can be written to scan one target with the combined power of the entire fleet (horizontal scaling).
 
 With axiom-scan [modules](https://github.com/pry0cc/axiom/wiki/Adding-Simple-Modules), most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target list to every instance, but if we wanted to do something like brute-force one target with five axiom instances, we can do that by splitting a wordlist instead.
 
