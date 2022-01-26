@@ -18,8 +18,6 @@ In [an ideal world](https://github.com/d3mondev/puredns/issues/13) <sup>[1](#ide
 ```
 Example: `axiom-scan myrootdomains.txt -m puredns-bruteforce -o myresults` <br>
 
-<a name="idealworld"></a><sup>[1](#reverse)</sup> In the case of puredns, and other tools, axiom attempts to resolve this issue with the concept of one-shot modules. Our version of the previously mentioned puredns module has [been modified](https://github.com/pry0cc/axiom/blob/master/modules/puredns-bruteforce.json) to a one-shot module, which turns "single threaded command line applications into a fast, multi-threaded application". However, one-shot modules are out of scope of this wiki page.
-
 ### `_wordlist_`
 Adding the  special `_wordlist_` variable in the module allows axiom-scan to change the wordlist if `-w` is present the command line, but not required. This is only included to demonstrate the optional `_wordlist_` variable.
 
@@ -59,3 +57,5 @@ The above is a slightly modified version of this [puredns module](https://github
 The last two modules are examples of horizontal scaling. We take a wordlist, e.g. `bitquark-subdomains-top100000.txt`, split it and upload parts of the wordlist to every instance. All instances brute-force a singular target .e.g. `tesla.com`.
 
 For another example of a horizontally scaling module take a look at [gobuster-dns](https://github.com/pry0cc/axiom/blob/master/modules/gobuster-dns.json).
+
+<a name="idealworld"></a><sup>[1](#reverse)</sup> The working [puredns-bruteforce](https://github.com/pry0cc/axiom/blob/master/modules/puredns-bruteforce.json) is a one-shot module. Leveraging features provided by [Interlace](https://github.com/codingo/Interlace) to "turn single threaded command line applications into a fast, multi-threaded application". 
