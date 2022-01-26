@@ -1,5 +1,5 @@
 # Horizontal vs Vertical Scaling with Axiom-scan
-While most modules are designed to scan a lot of targets (vertical scaling), any Simple Module can be rewritten to scan one target with the combined power of the entire fleet (horizontal scaling).
+While most modules are designed to scan a lot of targets (vertical scaling), with some creatively, most modules can be written for tools to scan one target with the combined power of the entire fleet (horizontal scaling).
 
 With axiom-scan [modules](https://github.com/pry0cc/axiom/wiki/Adding-Simple-Modules), most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target list to every instance, but if we wanted to do something like brute-force one target with five axiom instances, we can do that by splitting a wordlist instead.
 
@@ -7,7 +7,8 @@ By rearranging the special `input` file in the module to point to a wordlist ins
 
 ## Vertical Scaling - Many to Many
 
-The following puredns module spits a target list and brute-forces each target with the entire wordlist.
+In [an ideal world](https://github.com/d3mondev/puredns/issues/13) <sup>[1](#idealworld)</sup>, <a name="reverse"></a> the following puredns module spits a target list and brute-forces each target with the entire wordlist. 
+
 
 ```
 [{
@@ -15,9 +16,11 @@ The following puredns module spits a target list and brute-forces each target wi
     "ext":"txt"
 }]
 ```
-Example: `axiom-scan myrootdomains.txt -m puredns-bruteforce -o myresults`
+Example: `axiom-scan myrootdomains.txt -m puredns-bruteforce -o myresults` <br>
 
+<a name="idealworld"></a><sup>[1](#reverse)</sup> In the case of puredns, and other tools, axiom attempts to resolve this issue with the concept of one-shot modules. Our version of the previously mentioned puredns module has [been modified](https://github.com/pry0cc/axiom/blob/master/modules/puredns-bruteforce.json) to a one-shot module, which turns "single threaded command line applications into a fast, multi-threaded application". However, one-shot modules are out of scope of this wiki page.
 
+### `_wordlist_`
 Adding the  special `_wordlist_` variable in the module allows axiom-scan to change the wordlist if `-w` is present the command line, but not required. This is only included to demonstrate the optional `_wordlist_` variable.
 
 ```
@@ -42,7 +45,7 @@ If we wanted to horizontally scale e.g targeting one host with the combined powe
 ```
 Example: `axiom-scan bitquark-subdomains-top100000.tx -m puredns-single -o my-horizontal-results`
 
-In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our second positional argument to split and upload. <br>
+In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our first positional argument to split and upload. <br>
 
 Alternative you could have a module without the hardcoded target and instead specify the target in the command line:
 ```
