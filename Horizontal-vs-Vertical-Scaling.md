@@ -1,13 +1,13 @@
 # Horizontal vs Vertical Scaling with Axiom-scan
 While most modules are designed to scan a lot of targets (vertical scaling), with some creatively, modules can be written to scan one target with the combined power of the entire fleet (horizontal scaling).
 
-With axiom-scan [modules](https://github.com/pry0cc/axiom/wiki/Adding-Simple-Modules), most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target list of domains to every instance, but if we wanted to do something like brute-force one target with five axiom instances, we can do that by splitting a wordlist instead.
+With axiom-scan [modules](https://github.com/pry0cc/axiom/wiki/Adding-Simple-Modules), most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target to every instance, but if we wanted to do something like brute-force one target with five axiom instances, we can do that by splitting a wordlist instead.
 
 By rearranging the special `input` file in the module to point to a wordlist instead of a target list, axiom-scan will split the wordlist and run it against the target you hardcoded in the module or specified inline.
 
 ## Vertical Scaling - Many to Many
 
-In [an ideal world](https://github.com/d3mondev/puredns/issues/13) <sup>[1](#idealworld)</sup>, <a name="reverse"></a> the following puredns module spits a target list and brute-forces each target with the entire wordlist. 
+In [an ideal world](https://github.com/d3mondev/puredns/issues/13) <sup>[1](#idealworld)</sup>, <a name="reverse"></a> the following puredns module spits a target list of domains and brute-forces each domain with the entire wordlist. 
 
 
 ```
@@ -30,7 +30,7 @@ Adding the  special `_wordlist_` variable in the module allows axiom-scan to cha
 ```
 Example: `axiom-scan myrootdomains.txt -m puredns -w /home/op/lists/seclists/Discovery/DNS/bitquark-subdomains-top100000.txt -o myresults`
 
-Both modules above are examples of vertical scaling. We take the target list e.g. `myrootdomains.txt`, split and upload parts of the target list to every instance and brute-force the targets with the entire wordlist.
+Both modules above are examples of vertical scaling. We take the target list of domains e.g. `myrootdomains.txt`, split and upload parts of the target list to every instance and brute-force the targets with the entire wordlist.
 
 
 ## Horizontal Scaling - Many to One
