@@ -1,4 +1,4 @@
-# `axiom-scan` - Performing distributed scanning, some examples.
+# `axiom-scan` - Performing Distributed Scanning
 
 ```
               _
