@@ -503,63 +503,67 @@ axiom-fleet testy -i 10 --regions nyc1,lon1,ams3,fra1 # Initialize a fleet using
   <summary>axiom-scan usage</summary>
   
   ```               _
-  ____ __  __(_)___  ____ ___        ______________ _____
- / __ `/ |/_/ / __ \/ __ `__ \______/ ___/ ___/ __ `/ __ \
-/ /_/ />  </ / /_/ / / / / / /_____(__  ) /__/ /_/ / / / /
-\__,_/_/|_/_/\____/_/ /_/ /_/     /____/\___/\__,_/_/ /_/
+              _
+  ____ __  __(_)___  ____ ___        ______________ _____                                                                                                                    
+ / __ `/ |/_/ / __ \/ __ `__ \______/ ___/ ___/ __ `/ __ \                                                                                                                   
+/ /_/ />  </ / /_/ / / / / / /_____(__  ) /__/ /_/ / / / /                                                                                                                   
+\__,_/_/|_/_/\____/_/ /_/ /_/     /____/\___/\__,_/_/ /_/                                                                                                                    
+                                                                                                                                                                             
+                                    @pry0cc                                                                                                                                  
+                                 & @0xtavian                                                                                                                                 
+                                                                                                                                                                             
+axiom-scan provides easy distribution of arbitrary binaries and scripts. 
+axiom-scan splits and uploads user-provided input files (target lists), wordlists and configuration files to every instance.
+axiom-scan executes the same command across all instances, which can be found in the module.
+axiom-scan downloads and merges scan output in a variety of different ways, specified in the module (folder, merged text file, csv etc). 
+individual scans are executed in the background, inside a unique tmux session and scan working directory on the remote instances
+ 
+Usage:
+  axiom-scan [flags]
 
-                                    @pry0cc
-                                 & @0xtavian
+Flags:
+INPUT:
+   string[]              the first positional argument must always be an input file, this can be a list of URLs, IPs, hostnames, etc
+   --dont-split          do not split input file, upload entire input file to every instance (default is to split the input file)
+   --dont-shuffle        do not randomize input file before uploading (default is to randomize)
 
-Input file does not exist, please specify one as the first argument... 
-Usage of axiom-scan
-Example Usage: axiom-scan ips.txt -m nmap -T4 --top-ports 2000 -oX output.xml
-  --list (optional)
-    List available modules
-  <input> required string
-    Input file, supplied as a positional first argument
-  -m required string
-    Module to use to scan (e.g masscan, nmap, gowitness, ffuf)
-  --dont-shuffle (optional)
-    Do not randomize input file before uploading (default is to randomize)
-  --dont-split (optional)
-    Do not split input file, upload entire input file to every instance (default is to split the target list)
-  -wL /path/to/local
-    Wordlist Local to use to scan with (must be a path to a local wordlist)
-  -wD/--distribute-wordlist (optional, depends on -wL)
-    When using -wL, split and upload local wordlist (default is to not split the wordlist)
-  -w /path/to/wordlist/on/instance
-    Wordlist to use to scan with (must be a path to a remote wordlist)
-  -o string
-    Output to default output (whatever that is for the module)
-  -oX string
-    Output in XML/HTML, supported in (nmap & masscan)
-  -oG string
-    Output to greppable output (will merge and sort unique)
-  -oD/-oA string
-    Output results to directory
-  -F string (optional)
-    Custom SSH configuration file to launch fleet from
-  --fleet string (optional)
-    Fleet to use, will use axiom-select by default.
-  --spinup int (optional)
-    How many instances to spin up
-  --rm-when-done (optional)
-    Delete selected instances when scan is complete.
-  --rm-logs (optional)
-    Delete remote and local logs when finished (default keeps all logs)
-  --shutdown-when-done (optional)
-    Shutdown selected instances when scan is complete.
-  --debug (optional)
-    Enable debug mode (VERY VERBOSE!)
-  --quiet
-    Enable quiet mode (placeholder: does not work)
-  --cache
-    Do not regenerate SSH config
-  --help (optional)
-    Display this help menu
-  <additional args>
-    If you want additional arguments supplied to your command, simply append them to the command!
+MODULE:
+   -m string[]           the axiom-scan module to use with the scan
+   --list                print all available modules
+
+WORDLIST:
+   -w string[]                       replace the string _wordlist_ in a module with a user-provided wordlist (must be a path to a remote wordlist)
+   -wL string[]                      replace the string _wordlist_ in a module with a user-provided local wordlist ( must be a path to a local wordlist)
+   --nuclei-templates string[]       replace the string _wordlist_ in a module with a user-provided local folder
+   -wD,--distribute-wordlist         requires -wL, when using -wL, split and upload local wordlist (default does not split the wordlist)
+
+CONFIGURATIONS:
+   --config string[]                 replace the string _config_ in a module with a user-provided configuration file (must be a configuration file on the remote instances)
+   --local-config string[]           replace the string _config_ in a module with a user-provided local configuration file to upload ( must be a local configuration file)
+
+OUTPUT:
+   -o string[]          output as default (the first ext mentioned in the module) 
+   -oD string[]         output as directory (must also be supplied in the module using "ext":"dir" or "ext":"")
+   -oX string[]         output as XML/HTML (supported for nmap and masscan)(must also be supplied in the module using "ext":"xml")
+   -oG string[]         output as greppable, merge and sort unique (must also be supplied in the module using "ext":"oG")
+   -csv string []       output as csv, extract csv header, merge and sort unique (must also be supplied in the module using "ext":"csv")
+   -anew string[]       pipe the output to anew before creating the final output file
+   --quiet              do not display findings to terminal
+   --rm-logs            delete remote and local logs after scan completes
+
+FLEET:
+   --fleet string[]            supply fleet prefix to use (default uses instances in /root/.axiom/selected.conf)
+   --spinup int[]              number of instances to spin up prior to scanning (default uses instances in /root/.axiom/selected.conf)
+   --rm-when-done              delete the selected instances after the scan completes
+   --shutdown-when-done        shutdown the selected instance after the scan completes
+   -F string[]                 path to custom SSH config file (default is located at /root/.axiom/.sshconfig)
+   --cache                     do not regenerate SSH config prior to scan, instead use cached config (located at /root/.axiom/.sshconfig)
+
+DEBUG:
+   --debug              run with set -xv, warning: very verbose
+
+EXTRA ARGS:
+   string[]             supply additional arguments to be passed to the module
   ```
 </details>
 
