@@ -2,22 +2,28 @@
 
 ```
               _
-  ____ __  __(_)___  ____ ___        ______________ _____                                                                                                                    
- / __ `/ |/_/ / __ \/ __ `__ \______/ ___/ ___/ __ `/ __ \                                                                                                                   
-/ /_/ />  </ / /_/ / / / / / /_____(__  ) /__/ /_/ / / / /                                                                                                                   
-\__,_/_/|_/_/\____/_/ /_/ /_/     /____/\___/\__,_/_/ /_/                                                                                                                    
-                                                                                                                                                                             
-                                    @pry0cc                                                                                                                                  
-                                 & @0xtavian                                                                                                                                 
-                                                                                                                                                                             
-axiom-scan provides easy distribution of arbitrary binaries and scripts. 
+  ____ __  __(_)___  ____ ___        ______________ _____                                                                                                                                                                                   
+ / __ `/ |/_/ / __ \/ __ `__ \______/ ___/ ___/ __ `/ __ \                                                                                                                                                                                  
+/ /_/ />  </ / /_/ / / / / / /_____(__  ) /__/ /_/ / / / /                                                                                                                                                                                  
+\__,_/_/|_/_/\____/_/ /_/ /_/     /____/\___/\__,_/_/ /_/                                                                                                                                                                                   
+                                                                                                                                                                                                                                            
+                                    @pry0cc                                                                                                                                                                                                 
+                                 & @0xtavian                                                                                                                                                                                                
+                                                                                                                                                                                                                                            
+axiom-scan provides easy distribution of arbitrary binaries and scripts.
 axiom-scan splits and uploads user-provided input files (target lists), wordlists and configuration files to every instance.
 axiom-scan executes the same command across all instances, which can be found in the module.
-axiom-scan downloads and merges scan output in a variety of different ways, specified in the module (folder, merged text file, csv etc). 
+axiom-scan downloads and merges scan output in a variety of different ways, specified in the module (folder, merged text file, csv etc).
 individual scans are executed in the background, inside a unique tmux session and scan working directory on the remote instances
- 
+
 Usage:
-  axiom-scan [flags]
+   axiom-scan inputfile.txt -m ffuf -w /home/op/wordlist-on-remote-instance
+   axiom-scan inputfile.txt -m ffuf -wL /home/localuser/local-wordlist-to-upload
+   axiom-scan inputfile.txt -m ffuf -wD /home/localuser/local-wordlist-to-split-and-upload
+   axiom-scan inputfile.txt -m nuclei -w /home/op/nuclei-templates -o outputfile.txt
+   axiom-scan inputfile.txt -m nuclei --nuclei-templates /home/localuser/local-custom-nuclei-template-folder/ -anew outputfile.txt
+   axiom-scan inputfile.txt -m gowitness --spinup 10 -oD gowitness-screenshots
+   axiom-scan inputfile.txt -m nmapx -p- -sV -T4 -v --open -oA nampx-scan
 
 Flags:
 INPUT:
@@ -30,16 +36,17 @@ MODULE:
    --list                print all available modules
 
 WORDLIST:
-   -w string[]                       replace the string _wordlist_ in a module with a user-provided wordlist (must be a path to a remote wordlist)
-   -wL string[]                      replace the string _wordlist_ in a module with a user-provided local wordlist ( must be a path to a local wordlist)
-   --nuclei-templates string[]       replace the string _wordlist_ in a module with a user-provided local folder
-   -wD,--distribute-wordlist         requires -wL, when using -wL, split and upload local wordlist (default does not split the wordlist)
+   -w string[]                           replace _wordlist_ in module with user-provided wordlist (must be a path to a remote wordlist)
+   -wL string[]                          replace _wordlist_ in module with user-provided local wordlist ( must be a path to a local wordlist)
+   -wD,--distribute-wordlist string[]    replace _wordlist_ in module with user-provided local wordlist to split and upload (default does not split the wordlist)
+   --nuclei-templates string[]           replace _wordlist_ in module with user-provided local folder
 
 CONFIGURATIONS:
-   --config string[]                 replace the string _config_ in a module with a user-provided configuration file (must be a configuration file on the remote instances)
-   --local-config string[]           replace the string _config_ in a module with a user-provided local configuration file to upload ( must be a local configuration file)
+   --config string[]           replace _config_ in module with user-provided configuration file (must be a configuration file on the remote instances)
+   --local-config string[]     replace _config_ in module with user-provided local configuration file to upload ( must be a local configuration file)
 
 OUTPUT:
+
    -o string[]          output as default (the first ext mentioned in the module) 
    -oD string[]         output as directory (must also be supplied in the module using "ext":"dir" or "ext":"")
    -oX string[]         output as XML/HTML (supported for nmap and masscan)(must also be supplied in the module using "ext":"xml")
@@ -62,6 +69,7 @@ DEBUG:
 
 EXTRA ARGS:
    string[]             supply additional arguments to be passed to the module
+
 
 ```
 
