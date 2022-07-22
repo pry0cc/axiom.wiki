@@ -11,11 +11,10 @@
                                  & @0xtavian                                                                                                                                                                                                
                                                                                                                                                                                                                                             
 axiom-scan provides easy distribution of arbitrary binaries and scripts.
-axiom-scan splits and uploads user-provided input files (target lists), wordlists and configuration files to every instance.
-axiom-scan executes the same command across all instances, which can be found in the module.
-axiom-scan downloads and merges scan output in a variety of different ways, specified in the module (folder, merged text file, csv etc).
-individual scans are executed in the background, inside a unique tmux session and scan working directory on the remote instances
-
+axiom-scan splits user-provided input files (target lists), wordlists and configuration files and uploads them to a unique scan working directory on the remote instance.
+axiom-scan combines user-provided command-line arguments with commands in the module and executes the final command on the remote instance.
+axiom-scan downloads and merges scan output in a variety of differnet formats, specified by the extention in the module (dir, txt, csv, xml).
+individual scanning operations are executed from a detacted tmux session (\$module+\$timestamp) inside a unique scan working directory (/home/op/scan/\$module+\$timestamp) on the remote instances.
 Usage:
    axiom-scan inputfile.txt -m ffuf -w /home/op/wordlist-on-remote-instance
    axiom-scan inputfile.txt -m ffuf -wL /home/localuser/local-wordlist-to-upload
@@ -24,52 +23,47 @@ Usage:
    axiom-scan inputfile.txt -m nuclei --nuclei-templates /home/localuser/local-custom-nuclei-template-folder/ -anew outputfile.txt
    axiom-scan inputfile.txt -m gowitness --spinup 10 -oD gowitness-screenshots
    axiom-scan inputfile.txt -m nmapx -p- -sV -T4 -v --open -oA nampx-scan
-
 Flags:
 INPUT:
-   string[]              the first positional argument must always be an input file, this can be a list of URLs, IPs, hostnames, etc
+   string[]              required positional first argument must always be an input file, this can be a list of URLs, IPs, hostnames, etc
    --dont-split          do not split input file, upload entire input file to every instance (default is to split the input file)
    --dont-shuffle        do not randomize input file before uploading (default is to randomize)
-
 MODULE:
    -m string[]           the axiom-scan module to use with the scan
    --list                print all available modules
-
 WORDLIST:
    -w string[]                           replace _wordlist_ in module with user-provided wordlist (must be a path to a remote wordlist)
    -wL string[]                          replace _wordlist_ in module with user-provided local wordlist ( must be a path to a local wordlist)
    -wD,--distribute-wordlist string[]    replace _wordlist_ in module with user-provided local wordlist to split and upload (default does not split the wordlist)
    --nuclei-templates string[]           replace _wordlist_ in module with user-provided local folder
-
 CONFIGURATIONS:
    --config string[]           replace _config_ in module with user-provided configuration file (must be a configuration file on the remote instances)
    --local-config string[]     replace _config_ in module with user-provided local configuration file to upload ( must be a local configuration file)
-
+OPTIMIZATIONS:
+   --skip-preflight            do not automatically remove instances that cant be reached (default removes instances from the queue that cant be reached)
+   --preflight-timeout int[]   specifies the timeout (in seconds) used when connecting to the SSH server, instead of using the default 10 seconds
+   --max-runtime DURATION[]    kill scan if still running after DURATION. DURATION is a floating point number with an optional suffix: 's' for seconds (the default), 'm' for minutes, 'h' for hours or 'd' for days.
+   --disable-oneshot           by default, if a module contains the string _target_ it is executed as a one-shot module. Use this flag to force disable
 OUTPUT:
-
    -o string[]          output as default (the first ext mentioned in the module) 
-   -oD string[]         output as directory (must also be supplied in the module using "ext":"dir" or "ext":"")
+   -oD/-oA string[]     output as directory (must also be supplied in the module using "ext":"dir" or "ext":"")
    -oX string[]         output as XML/HTML (supported for nmap and masscan)(must also be supplied in the module using "ext":"xml")
    -oG string[]         output as greppable, merge and sort unique (must also be supplied in the module using "ext":"oG")
    -csv string []       output as csv, extract csv header, merge and sort unique (must also be supplied in the module using "ext":"csv")
    -anew string[]       pipe the output to anew before creating the final output file
    --quiet              do not display findings to terminal
    --rm-logs            delete remote and local logs after scan completes
-
 FLEET:
-   --fleet string[]            supply fleet prefix to use (default uses instances in /root/.axiom/selected.conf)
-   --spinup int[]              number of instances to spin up prior to scanning (default uses instances in /root/.axiom/selected.conf)
+   --fleet string[]            supply fleet prefix to use (default uses instances in $HOME/.axiom/selected.conf)
+   --spinup int[]              number of instances to spin up prior to scanning (default uses instances in $HOME/.axiom/selected.conf)
    --rm-when-done              delete the selected instances after the scan completes
    --shutdown-when-done        shutdown the selected instance after the scan completes
-   -F string[]                 path to custom SSH config file (default is located at /root/.axiom/.sshconfig)
-   --cache                     do not regenerate SSH config prior to scan, instead use cached config (located at /root/.axiom/.sshconfig)
-
+   -F string[]                 path to custom SSH config file (default is located at $HOME/.axiom/.sshconfig)
+   --cache                     do not regenerate SSH config prior to scan, instead use cached config (located at $HOME/.axiom/.sshconfig)
 DEBUG:
    --debug              run with set -xv, warning: very verbose
-
 EXTRA ARGS:
    string[]             supply additional arguments to be passed to the module
-
 
 ```
 
