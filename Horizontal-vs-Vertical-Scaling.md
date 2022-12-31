@@ -1,4 +1,4 @@
-* # Horizontal vs Vertical Scaling with axiom-scan
+# Horizontal vs Vertical Scaling with axiom-scan
 While most modules are designed to scan a lot of targets (vertical scaling), with some creatively, modules can be written to scan one target with the combined power of the entire fleet (horizontal scaling).
 
 With axiom-scan [modules](https://github.com/pry0cc/axiom/wiki/Adding-Simple-Modules), most of the time we are splitting a target list (a bunch of IPs for example) and uploading parts of the target to every instance, but if we wanted to do something like brute-force one target with five axiom instances, we can do that by splitting a wordlist instead.
@@ -41,7 +41,7 @@ If we wanted to horizontally scale e.g targeting one host with the combined powe
     "ext":"txt"
 }]
 ```
-Example: `axiom-scan bitquark-subdomains-top100000.tx -m puredns-single -o my-horizontal-results`
+Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single -o my-horizontal-results`
 
 In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our first positional argument to split and upload. <br>
 
