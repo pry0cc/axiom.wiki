@@ -12,18 +12,57 @@ If you have a valid build in your account, skip to [`axiom-init`](https://github
 
 
 
-# axiom-configure 
-**Install axiom** <br>
+# axiom-configure
+**Setup and configure the axiom controller and validate cloud account** :computer:
+#
+<details>
+  <summary>axiom-configure usage</summary>
+  
+  ``` 
+ ▄▄▄      ▒██   ██▒ ██▓ ▒█████   ███▄ ▄███▓
+▒████▄    ▒▒ █ █ ▒░▓██▒▒██▒  ██▒▓██▒▀█▀ ██▒
+▒██  ▀█▄  ░░  █   ░▒██▒▒██░  ██▒▓██    ▓██░
+░██▄▄▄▄██  ░ █ █ ▒ ░██░▒██   ██░▒██    ▒██
+ ▓█   ▓██▒▒██▒ ▒██▒░██░░ ████▓▒░▒██▒   ░██▒
+ ▒▒   ▓▒█░▒▒ ░ ░▓ ░░▓  ░ ▒░▒░▒░ ░ ▒░   ░  ░
+  ▒   ▒▒ ░░░   ░▒ ░ ▒ ░  ░ ▒ ▒░ ░  ░      ░
+  ░   ▒    ░    ░   ▒ ░░ ░ ░ ▒  ░      ░
+      ░  ░ ░    ░   ░      ░ ░         ░
+
+The Dynamic Infrastructure Framework for Everybody - @pry0cc & @0xtavian
+
+We are lucky enough to be sponsored by the awesome SecurityTrails! 
+Sign up for your free account here! https://securitytrails.com/app/account?utm_source=axiom
+
+Description:
+Examples:                                                                                                                                                                                                                                  
+  axiom-configure # kick off axiom configuration wizard
+  axiom-configure --shell Zsh # Set default shell to Zsh via command line
+  axiom-configure --config <axiom.json config data> # Use plaintext axiom.json data for account setup TODO: support axiom.json as a file
+  axiom-configure --shell BASH --unattended --config <axiom.json config data>  # Use bash for default shell, do not promot, use plaintext axiom.json data for account setup
+Usage:
+  --config <axiom.json data>
+    Setup account with data supplied from the command line (must be vaild data from axiom.json wrapped in single quotes)
+  --unattended (optional)
+    Avoid any promots, defaults to Oh My Zsh unless --shell argument is also provided
+  --shell <Bash, Zsh, OMZ (Oh My Zsh)> (optional)
+    Choose bash/zsh to add axiom to .bashrc/.zshrc. OMZ installs Oh My Zsh and overwrites .zshrc
+  --help
+    Display this help menu
+  ```
+</details>
+
 ```
 axiom-configure
 ```
 You can provide your config inline or after running `axiom-configure`. <br>
 
 `
-axiom-configure --config '{ "do_key": "[redacted]", "region": "nyc1", "provider": "do", "default_size": "s-1vcpu-1gb", "appliance_name": "", "appliance_key": "", "appliance_url": "", "email": "", "op": "[redacted]", "imageid": "axiom-default-myimageid", "provisioner": "default", "sshkey": "id_rsa" }'
+axiom-configure --shell bash --unattended --config { "do_key": "[redacted]", "region": "nyc1", "provider": "do", "default_size": "s-1vcpu-1gb", "appliance_name": "", "appliance_key": "", "appliance_url": "", "email": "", "op": "[redacted]", "imageid": "axiom-default-myimageid", "provisioner": "default", "sshkey": "id_rsa" } 
 `
 <br>
 >  To get your account.json config file in this format run: `cat ~/.axiom/accounts/do.json | tr '\n' ' ' | tr -s ' '`
+
 
 ---
 # axiom-build 
