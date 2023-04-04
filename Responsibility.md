@@ -26,8 +26,8 @@ In order to do so, we kindly ask that you take the following guidelines into con
 ## Consequences
 Violations of the guidelines and expectations may result in immediate termination of your account.
 * Axiom developers are not responsible for any consequences that may result from the use of Axiom.
-Conclusion
-* We are grateful for Linode's cooperation in allowing the use of Axiom on their platform with the provided guidelines and expectations. We encourage Axiom users to act responsibly and follow the guidelines to avoid generating abuse complaints and potential consequences. 
+## Conclusion
+We are grateful for Linode's cooperation in allowing the use of Axiom on their platform with the provided guidelines and expectations. We encourage Axiom users to act responsibly and follow the guidelines to avoid generating abuse complaints and potential consequences. 
 
 If you have any questions or concerns, please do not hesitate to reach out to us.
 Thank you for using Axiom and happy scanning!
