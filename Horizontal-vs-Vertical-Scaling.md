@@ -45,7 +45,7 @@ Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single -o my-h
 
 In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our first positional argument to split and upload. <br>
 
-Alternativelym you could have a module without the hardcoded target and instead specify the target in the command line:
+Alternatively, you could have a module without the hardcoded target and instead specify the target in the command line:
 ```
 [{
     "command":"/home/op/go/bin/puredns bruteforce input --resolvers /home/op/lists/resolvers.txt | tee output",
