@@ -41,7 +41,7 @@ If we wanted to vertically scale e.g targeting one host with the combined power 
     "ext":"txt"
 }]
 ```
-Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single -o my-horizontal-results`
+Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single -o myresults`
 
 In the above example, we are hardcoding the target tesla.com directly into the module. More importantly, the special file `input` is now positioned as a wordlist. When running the axiom-scan command we must pick a wordlist as our first positional argument to split and upload. <br>
 
@@ -52,7 +52,7 @@ Alternatively, you could have a module without the hardcoded target and instead 
     "ext":"txt"
 }]
 ```
-Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single tesla.com -o myoutput.txt` <br>
+Example: `axiom-scan bitquark-subdomains-top100000.txt -m puredns-single tesla.com -o myresults` <br>
 The above is a slightly modified version of this [puredns module](https://github.com/pry0cc/axiom/blob/master/modules/puredns-single.json).
 The last two modules are examples of vertical scaling. We take a wordlist, e.g. `bitquark-subdomains-top100000.txt`, split it and upload parts of the wordlist to every instance. All instances brute-force a singular target .e.g. `tesla.com`.
 
