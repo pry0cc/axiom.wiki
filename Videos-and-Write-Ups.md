@@ -47,3 +47,10 @@
 
 How to run Axiom and waybackurls against all your targets by @PhilippeDelteil <br>
 https://pdelteil.medium.com/how-to-run-axiom-and-waybackurls-against-all-your-targets-bfc124fed918
+
+The Power of AXIOM by @ott3rly <br>
+[Part 1: The Introduction to Distributed Attack Orchestration](https://infosecwriteups.com/the-power-of-axiom-part-1-185200680bd9)<br>
+[Part 2: Headstart for your Bug Bounty Recon](https://infosecwriteups.com/the-power-of-axiom-part-2-8d0272617b92)<br>
+[Part 3: Navigating between instances](https://infosecwriteups.com/the-power-of-axiom-part-3-b68acdf085be)<br>
+[Part 4: Creating custom module](https://infosecwriteups.com/the-power-of-axiom-part-4-b52c122b321e)<br>
+[Part 5: Mass hunting for misconfigured S3 buckets](https://infosecwriteups.com/mass-hunting-for-misconfigured-s3-buckets-99e5f158cdc0)
