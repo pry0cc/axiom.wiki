@@ -79,7 +79,7 @@ axiom-scan ips.txt -m masscan -oX masscan.xml -rate=100000
 axiom-scan ips.txt -m nmap -oG nmap.txt -T4 -p- -sV
 axiom-scan ips.txt -m nmap -oX nmap.xml -T4 -p- -sV
 
-ports.py nmap.xml | anew hosts.txt
+python3 ~/.axiom/interact/nmaptocsv.py --xml-input nmap.xml --format ip-port --delimiter : --no-newline --skip-header | tr -d '"' | anew hosts.txt
 
 axiom-scan hosts.txt -m httpx -o http.txt
 
